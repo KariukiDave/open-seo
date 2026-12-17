@@ -10,6 +10,8 @@ data, or sensitive paths.
 
 ## Open
 
+- [ ] `2026-12-17T07:03:12Z` — `codex` — `pnpm alchemy ...` fails in Windows PowerShell because the `alchemy` package script assigns `NODE_OPTIONS` using Unix shell syntax. Make the helper cross-platform or document calling the local Alchemy CLI directly.
+
 - [ ] `2026-12-15T08:39:31-08:00` — `codex` — The design-pass hosted setup omits the Google client settings that even local email signup requires. Document those prerequisites so `signup.mjs` doesn't time out after the signup endpoint returns 500.
 
 - [ ] `2026-12-13T00:58:00Z` — `codex` — The design-pass keyword and domain fixtures still let the dashboard request live DataForSEO backlinks for a project with a website. Document that scope in the local setup step and use a fixture for dashboard backlinks before running a survey with real keys.

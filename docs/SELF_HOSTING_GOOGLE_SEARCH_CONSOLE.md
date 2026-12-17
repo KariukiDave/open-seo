@@ -76,7 +76,7 @@ Where to set them:
 
 - **Docker self-hosting:** `deploy/standalone/.env`
 - **Older Docker image:** `.env`
-- **Cloudflare:** the Workers dashboard (as secrets)
+- **Cloudflare:** `.env.selfhost` in the repository, then redeploy with `pnpm deploy:selfhost --yes`. Alchemy reconciles Worker secrets and vars from this file on each deploy, so dashboard-only values are removed by a later deploy.
 - **Local development:** `.env.local`
 
 ## 5) Restart and connect

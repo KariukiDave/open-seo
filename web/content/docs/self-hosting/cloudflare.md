@@ -12,7 +12,7 @@ You sign in with email and password accounts: the first visitor creates the admi
 - **Node 22.6 or newer** and **pnpm** (`corepack enable` sets it up).
 - **A Cloudflare account with R2 enabled.** Activating R2 requires a payment method on file, even within its free tier — if you have never used R2, open `R2` in the Cloudflare dashboard once.
 - **A workers.dev subdomain.** A new account has none until you open `Workers & Pages` in the Cloudflare dashboard once; without it the bootstrap below fails with "You need a workers.dev subdomain". The subdomain becomes part of your OpenSEO URL.
-- **A DataForSEO account** — see [DataForSEO API key setup](/docs/self-hosting#dataforseo-api-key-setup).
+- **A DataForSEO account** if you want keyword, SERP, backlink, or AI visibility provider data. For Google Search Console only, you can deploy without this key; follow the [self-hosted Google Search Console setup guide](https://github.com/every-app/open-seo/blob/main/docs/SELF_HOSTING_GOOGLE_SEARCH_CONSOLE.md) to connect Google.
 
 ## 1) Clone your OpenSEO repo
 
@@ -43,7 +43,7 @@ pnpm alchemy cloudflare bootstrap                # deploys alchemy's state-store
 
 ## 3) Create `.env.selfhost`
 
-Copy the template and set `DATAFORSEO_API_KEY`; everything else is optional:
+Copy the template. Provider keys are optional; without them, provider-backed features remain unavailable. For Search Console, deploy once to get your Worker URL, then follow the [self-hosted Google Search Console setup guide](https://github.com/every-app/open-seo/blob/main/docs/SELF_HOSTING_GOOGLE_SEARCH_CONSOLE.md) to create an OAuth client for that URL, add its credentials to `.env.selfhost`, and deploy again:
 
 ```bash
 cp deploy/.env.selfhost.example .env.selfhost

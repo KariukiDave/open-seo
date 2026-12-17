@@ -440,11 +440,9 @@ const requireDataForSeoCredentials = (prod: boolean) =>
         new Error("hosted-prod requires DATAFORSEO_API_KEY."),
       );
     }
-    if (!dataforseoApiKey && !tregApiToken) {
-      return yield* Effect.die(
-        new Error(
-          "Set DATAFORSEO_API_KEY or TREG_API_TOKEN — see docs/DATAFORSEO_API_KEY.md.",
-        ),
+    if (!prod && !dataforseoApiKey && !tregApiToken) {
+      yield* Console.log(
+        "No DataForSEO or treg key configured; provider features will be unavailable until one is added.",
       );
     }
   });
